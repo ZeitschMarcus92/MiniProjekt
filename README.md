@@ -53,5 +53,3 @@ RG="Kurs-2"; LOC="westeurope"; KZ="marcus"; KV="kv-${KZ}-devops"
 az keyvault create -g "$RG" -n "$KV" -l "$LOC" --sku standard
 az keyvault secret set --vault-name "$KV" --name "myPassword" --value "Geheim123"
 ```
-
-Viel Erfolg! 🚀
