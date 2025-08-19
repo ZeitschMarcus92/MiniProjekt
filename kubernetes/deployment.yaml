@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: express-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: express-app
+  template:
+    metadata:
+      labels:
+        app: express-app
+    spec:
+      imagePullSecrets:
+        - name: acr-auth
+      containers:
+        - name: app
+          image: mytestmarcus.azurecr.io/myapp:1.0
+          ports:
+            - containerPort: 3000
